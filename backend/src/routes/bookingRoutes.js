@@ -1,0 +1,15 @@
+import { Router } from "express";
+import * as controller from "../controllers/bookingController.js";
+import { protect, authorize } from "../middleware/auth.js";
+import validate from "../middleware/validate.js";
+import { bookingSchema, updateBookingSchema, bookingStatusSchema, idParamSchema, bookingQuerySchema } from "../utils/validators.js";
+const router = Router();
+router.use(protect);
+router.post("/", authorize("customer"), validate(bookingSchema), controller.create);
+router.get("/", authorize("customer"), validate(bookingQuerySchema, "query"), controller.mine);
+router.get("/admin", authorize("admin"), validate(bookingQuerySchema, "query"), controller.all);
+router.get("/:id", authorize("customer"), validate(idParamSchema, "params"), controller.one);
+router.patch("/:id", authorize("customer"), validate(idParamSchema, "params"), validate(updateBookingSchema), controller.updateMine);
+router.delete("/:id", authorize("customer"), validate(idParamSchema, "params"), controller.cancelMine);
+router.patch("/:id/status", authorize("admin"), validate(idParamSchema, "params"), validate(bookingStatusSchema), controller.updateStatus);
+export default router;

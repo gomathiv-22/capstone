@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { list, listAll, create, update, remove } from "../controllers/serviceController.js";
+import { protect, authorize } from "../middleware/auth.js";
+import validate from "../middleware/validate.js";
+import { serviceSchema, updateServiceSchema, idParamSchema } from "../utils/validators.js";
+const router = Router();
+router.get("/", list);
+router.get("/admin/all", protect, authorize("admin"), listAll);
+router.post("/", protect, authorize("admin"), validate(serviceSchema), create);
+router.patch("/:id", protect, authorize("admin"), validate(idParamSchema, "params"), validate(updateServiceSchema), update);
+router.delete("/:id", protect, authorize("admin"), validate(idParamSchema, "params"), remove);
+export default router;
