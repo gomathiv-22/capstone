@@ -10,8 +10,8 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "seed": "node scripts/seed.js",
-    "test": "jest --runInBand",
-    "test:coverage": "NODE_OPTIONS=--experimental-vm-modules jest --runInBand --coverage"
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand",
+    "test:coverage": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --coverage"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
