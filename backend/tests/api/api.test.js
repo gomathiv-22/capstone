@@ -1,15 +1,16 @@
-import { describe, test, expect, beforeAll } from "@jest/globals";
+import { describe, test, expect, beforeEach } from "@jest/globals";
 import request from "supertest";
 import app from "../../src/app.js";
 import User from "../../src/models/User.js";
 import Service from "../../src/models/Service.js";
 
 let customerToken, adminToken, service;
-beforeAll(async () => {
+beforeEach(async () => {
   const customer = await User.create({ name: "Customer", email: "customer@test.com", password: "CustomerPass123!" });
   const admin = await User.create({ name: "Admin", email: "admin@test.com", password: "AdminPass123!", role: "admin" });
   const loginCustomer = await request(app).post("/api/auth/login").send({ email: customer.email, password: "CustomerPass123!" });
   const loginAdmin = await request(app).post("/api/auth/login").send({ email: admin.email, password: "AdminPass123!" });
+
   customerToken = loginCustomer.body.data.token;
   adminToken = loginAdmin.body.data.token;
   service = await Service.create({ name: "Pipe Repair", description: "Repair common leaks", category: "plumbing", price: 500, durationMinutes: 45 });
